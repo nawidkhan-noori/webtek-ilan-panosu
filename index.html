@@ -1,9 +1,11 @@
+
 <!DOCTYPE html>
 <html lang="tr">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Staj ve İş İlanı Panosu</title>
+    <script src="form.js" defer></script>
 </head>
 <body>
     <header>
@@ -23,6 +25,51 @@
 
         <section id="basvuru-bolumu">
             <h2>Başvuru</h2>
+
+            <form id="basvuru">
+                <p>
+                    <label for="ad-soyad">Ad Soyad:</label>
+                    <input type="text" id="ad-soyad" name="ad-soyad" required>
+                </p>
+
+                <p>
+                    <label for="email">E-posta:</label>
+                    <input type="email" id="email" name="email" required>
+                </p>
+
+                <p>
+                    <label for="telefon">Telefon:</label>
+                    <input type="tel" id="telefon" name="telefon"
+                           pattern="05[0-9]{9}"
+                           title="05 ile başlayan 11 haneli telefon numarası giriniz."
+                           required>
+                </p>
+
+                <p>
+                    <label for="cv">GitHub / CV Bağlantısı:</label>
+                    <input type="url" id="cv" name="cv" required>
+                </p>
+
+                <p>
+                    <label for="ilgi-alani">İlgi Alanı:</label>
+                    <select id="ilgi-alani" name="ilgi-alani" required>
+                        <option value="">Seçiniz</option>
+                        <option value="on-yuz">Ön yüz</option>
+                        <option value="arka-uc">Arka uç</option>
+                        <option value="veri">Veri</option>
+                        <option value="sistem">Sistem</option>
+                    </select>
+                </p>
+
+                <p>
+                    <input type="checkbox" id="onay" name="onay" required>
+                    <label for="onay">Bilgilerimin bu başvuru için kullanılmasını kabul ediyorum.</label>
+                </p>
+
+                <button type="submit">Başvur</button>
+            </form>
+
+            <p id="basvuru-ileti" role="status"></p>
         </section>
     </main>
 
