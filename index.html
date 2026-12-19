@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="tr">
 <head>
@@ -21,6 +20,22 @@
     <main>
         <section id="ilanlar-bolumu">
             <h2>İlanlar</h2>
+
+            <label for="alan">Alan:</label>
+            <select id="alan">
+                <option value="">Tüm alanlar</option>
+                <option value="on-yuz">Ön yüz</option>
+                <option value="arka-uc">Arka uç</option>
+                <option value="veri">Veri</option>
+                <option value="sistem">Sistem</option>
+            </select>
+
+            <p>
+                <label for="arama">İlan ara:</label>
+                <input type="search" id="arama"
+                       placeholder="Pozisyon veya firma adı">
+            </p>
+
             <p id="durum" role="status"></p>
             <ul id="ilanlar"></ul>
         </section>

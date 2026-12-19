@@ -9,14 +9,15 @@ const ALAN_ADI = {
 };
 
 let ilanlar = [];
+let hazir = false;
 
-// Dört durum tek yerden yönetilir.
+// Sayfanın durumunu gösterir.
 function durum(tur, mesaj) {
     $("#durum").dataset.durum = tur;
     $("#durum").textContent = mesaj;
 }
 
-// Bir ilan nesnesinden bir kart üretir.
+// Bir ilan kartı oluşturur.
 function kart(ilan) {
     const li = document.createElement("li");
     li.className = "kart";
@@ -36,10 +37,11 @@ function kart(ilan) {
     aciklama.textContent = ilan.aciklama;
 
     li.append(baslik, firma, bilgi, aciklama);
+
     return li;
 }
 
-// Verilen listeyi ekrana çizer.
+// İlanları ekrana çizer.
 function ciz(liste) {
     $("#ilanlar").replaceChildren(...liste.map(kart));
 
@@ -50,6 +52,29 @@ function ciz(liste) {
     }
 }
 
+// Alan ve arama kutusuna göre ilanları filtreler.
+function filtrele() {
+    if (!hazir) {
+        return;
+    }
+
+    const alan = $("#alan").value;
+    const arama = $("#arama").value.trim().toLocaleLowerCase("tr");
+
+    const sonuc = ilanlar.filter(function (ilan) {
+        const alanUygun = alan === "" || ilan.alan === alan;
+
+        const aramaUygun =
+            ilan.pozisyon.toLocaleLowerCase("tr").includes(arama) ||
+            ilan.firma.toLocaleLowerCase("tr").includes(arama);
+
+        return alanUygun && aramaUygun;
+    });
+
+    ciz(sonuc);
+}
+
+// JSON dosyasından ilanları getirir.
 async function baslat() {
     durum("yukleniyor", "İlanlar yükleniyor…");
 
@@ -61,11 +86,16 @@ async function baslat() {
         }
 
         ilanlar = await yanit.json();
+        hazir = true;
+        filtrele();
 
-        ciz(ilanlar);
     } catch (hata) {
         durum("hata", "İlanlar yüklenemedi: " + hata.message);
     }
 }
+
+// Olay dinleyicileri
+$("#alan").addEventListener("change", filtrele);
+$("#arama").addEventListener("input", filtrele);
 
 baslat();
