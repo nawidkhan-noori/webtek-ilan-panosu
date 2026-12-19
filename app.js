@@ -1,4 +1,5 @@
 const ADRES = "ilanlar.json";
+const ANAHTAR = "basvuracaklarim";
 const $ = (secici) => document.querySelector(secici);
 
 const ALAN_ADI = {
@@ -10,6 +11,24 @@ const ALAN_ADI = {
 
 let ilanlar = [];
 let hazir = false;
+let basvuracaklarim = [];
+
+// Kaydedilen listeyi okur.
+try {
+    const kayit = JSON.parse(localStorage.getItem(ANAHTAR) || "[]");
+
+    if (Array.isArray(kayit)) {
+        basvuracaklarim = kayit;
+    }
+} catch (hata) {
+    basvuracaklarim = [];
+}
+
+// Başvuracaklarım sayacını günceller.
+function sayaciGuncelle() {
+    $("#liste-sayisi").textContent =
+        `Başvuracaklarım: ${basvuracaklarim.length}`;
+}
 
 // Sayfanın durumunu gösterir.
 function durum(tur, mesaj) {
@@ -36,7 +55,15 @@ function kart(ilan) {
     const aciklama = document.createElement("p");
     aciklama.textContent = ilan.aciklama;
 
-    li.append(baslik, firma, bilgi, aciklama);
+    const dugme = document.createElement("button");
+    dugme.className = "basvur";
+    dugme.type = "button";
+
+    dugme.textContent = basvuracaklarim.includes(Number(ilan.id))
+        ? "Listemden çıkar"
+        : "Listeme ekle";
+
+    li.append(baslik, firma, bilgi, aciklama, dugme);
 
     return li;
 }
@@ -74,6 +101,40 @@ function filtrele() {
     ciz(sonuc);
 }
 
+// Olay delegasyonu ile listeye ekleme ve çıkarma.
+$("#ilanlar").addEventListener("click", function (event) {
+    const dugme = event.target.closest(".basvur");
+
+    if (!dugme) {
+        return;
+    }
+
+    const id = Number(dugme.closest(".kart").dataset.id);
+
+    let yeniListe;
+
+    if (basvuracaklarim.includes(id)) {
+        yeniListe = basvuracaklarim.filter(function (numara) {
+            return numara !== id;
+        });
+    } else {
+        yeniListe = [...basvuracaklarim, id];
+    }
+
+    try {
+        localStorage.setItem(ANAHTAR, JSON.stringify(yeniListe));
+        basvuracaklarim = yeniListe;
+
+        dugme.textContent = basvuracaklarim.includes(id)
+            ? "Listemden çıkar"
+            : "Listeme ekle";
+
+        sayaciGuncelle();
+    } catch (hata) {
+        alert("Liste kaydedilemedi.");
+    }
+});
+
 // JSON dosyasından ilanları getirir.
 async function baslat() {
     durum("yukleniyor", "İlanlar yükleniyor…");
@@ -98,4 +159,5 @@ async function baslat() {
 $("#alan").addEventListener("change", filtrele);
 $("#arama").addEventListener("input", filtrele);
 
+sayaciGuncelle();
 baslat();
