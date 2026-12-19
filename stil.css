@@ -56,6 +56,38 @@ section {
     border-radius: 8px;
 }
 
+#ilanlar {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 16px;
+    list-style: none;
+    padding: 0;
+}
+
+.kart {
+    background-color: #f8fafc;
+    padding: 16px;
+    border: 1px solid #dce3eb;
+    border-top: 3px solid var(--ana);
+    border-radius: 8px;
+}
+
+.kart h3 {
+    margin-top: 0;
+}
+
+@media (min-width: 768px) {
+    #ilanlar {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (min-width: 1100px) {
+    #ilanlar {
+        grid-template-columns: repeat(3, 1fr);
+    }
+}
+
 form {
     max-width: 600px;
 }
