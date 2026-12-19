@@ -1,0 +1,109 @@
+
+:root {
+    --ton: 206;
+    --ana: hsl(var(--ton) 60% 35%);
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background-color: #f1f5f9;
+    color: #333;
+    line-height: 1.6;
+}
+
+header {
+    background-color: white;
+    padding: 24px;
+    text-align: center;
+    border-bottom: 3px solid var(--ana);
+}
+
+h1, h2, h3 {
+    color: var(--ana);
+}
+
+h1 {
+    margin: 0 0 12px;
+}
+
+nav a {
+    color: var(--ana);
+    margin: 0 12px;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+nav a:hover {
+    text-decoration: underline;
+}
+
+main {
+    max-width: 1100px;
+    margin: 24px auto;
+    padding: 0 16px;
+}
+
+section {
+    background-color: white;
+    padding: 24px;
+    margin-bottom: 24px;
+    border: 1px solid #dce3eb;
+    border-radius: 8px;
+}
+
+form {
+    max-width: 600px;
+}
+
+form p {
+    margin-bottom: 16px;
+}
+
+form label {
+    font-weight: bold;
+}
+
+input:not([type="checkbox"]), select {
+    display: block;
+    width: 100%;
+    padding: 10px;
+    margin-top: 6px;
+    border: 1px solid #aaa;
+    border-radius: 5px;
+    font: inherit;
+}
+
+input:focus, select:focus {
+    outline: 2px solid var(--ana);
+}
+
+button {
+    background-color: var(--ana);
+    color: white;
+    padding: 10px 24px;
+    border: none;
+    border-radius: 5px;
+    font: inherit;
+    cursor: pointer;
+}
+
+button:hover {
+    opacity: 0.85;
+}
+
+#basvuru-ileti {
+    color: var(--ana);
+    font-weight: bold;
+}
+
+footer {
+    text-align: center;
+    background-color: white;
+    padding: 16px;
+    border-top: 1px solid #dce3eb;
+}
