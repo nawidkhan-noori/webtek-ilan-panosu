@@ -1,3 +1,5 @@
+import { ilanlariGetir } from "./veri.js";
+
 const ADRES = "ilanlar.json";
 const ANAHTAR = "basvuracaklarim";
 const $ = (secici) => document.querySelector(secici);
@@ -135,18 +137,12 @@ $("#ilanlar").addEventListener("click", function (event) {
     }
 });
 
-// JSON dosyasından ilanları getirir.
+// Veri modülünden ilanları getirir.
 async function baslat() {
     durum("yukleniyor", "İlanlar yükleniyor…");
 
     try {
-        const yanit = await fetch(ADRES);
-
-        if (!yanit.ok) {
-            throw new Error("HTTP " + yanit.status);
-        }
-
-        ilanlar = await yanit.json();
+        ilanlar = await ilanlariGetir(ADRES);
         hazir = true;
         filtrele();
 
